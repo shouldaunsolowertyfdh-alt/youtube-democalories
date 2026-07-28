@@ -1,30 +1,44 @@
-// Simple calorie counter
+const form = document.getElementById('foodForm');
 const foodInput = document.getElementById('food');
-const calInput = document.getElementById('calories');
-const addBtn = document.getElementById('addBtn');
-const listEl = document.getElementById('list');
-const totalEl = document.getElementById('total');
+const caloriesInput = document.getElementById('calories');
+const list = document.getElementById('list');
+const total = document.getElementById('total');
 
-let total = 0;
+let totalCalories = 0;
+
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+
+  const food = foodInput.value.trim();
+  const calories = Number(caloriesInput.value);
+
+  if (food === '' || calories <= 0) {
+    alert('Введите название продукта и количество калорий');
+    return;
+  }
+
+  const li = document.createElement('li');
+  li.innerHTML = `
+    <span>${food}</span>
+    <span>${calories} ккал ❌</span>
+  `;
+
+  li.addEventListener('click', function () {
+    totalCalories -= calories;
+    updateTotal();
+    li.remove();
+  });
+
+  list.appendChild(li);
+
+  totalCalories += calories;
+  updateTotal();
+
+  foodInput.value = '';
+  caloriesInput.value = '';
+  foodInput.focus();
+});
 
 function updateTotal() {
-    totalEl.textContent = `Total: ${total} cal`;
+  total.textContent = `Всего: ${totalCalories} ккал`;
 }
-
-function addEntry() {
-    const food = foodInput.value.trim();
-    const cal = Number(calInput.value);
-    if (!food || isNaN(cal) || cal <= 0) {
-        alert('Please enter a food name and a positive calorie value.');
-        return;
-    }
-    const li = document.createElement('li');
-    li.innerHTML = `<span>${food}</span><span>${cal} cal</span>`;
-    listEl.appendChild(li);
-    total += cal;
-    updateTotal();
-    foodInput.value = '';
-    calInput.value = '';
-}
-
-addBtn.addEventListener('click', addEntry);

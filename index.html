@@ -1,24 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calories Counter Demo</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подсчёт калорий</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Calories Counter</h1>
-        <div class="input-group">
-            <input type="text" id="food" placeholder="Food name" aria-label="Food name" />
-            <input type="number" id="calories" placeholder="Calories" aria-label="Calories per serving" min="0" />
-            <button id="addBtn">Add</button>
-        </div>
-        <ul id="list"></ul>
-        <div class="total" id="total">Total: 0 cal</div>
-    </div>
-    <script src="script.js"></script>
+
+  <main class="container">
+    <h1>Подсчёт калорий</h1>
+
+    <form id="foodForm" class="input-group" autocomplete="off">
+      <input type="text" id="food" placeholder="Название продукта" required>
+
+      <input type="number" id="calories" placeholder="Калории" min="0" required>
+
+      <button type="submit" id="addBtn">Добавить</button>
+    </form>
+
+    <ul id="list"></ul>
+
+    <div class="total" id="total">Всего: 0 ккал</div>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
-
