@@ -3,6 +3,7 @@ const foodInput = document.getElementById('food');
 const caloriesInput = document.getElementById('calories');
 const list = document.getElementById('list');
 const total = document.getElementById('total');
+const count = document.getElementById('count');
 
 let foods = JSON.parse(localStorage.getItem('foods')) || [];
 
@@ -43,15 +44,28 @@ function renderFoods() {
     totalCalories += item.calories;
 
     const li = document.createElement('li');
-    li.innerHTML = `
-      <span>${item.food}</span>
-      <span>${item.calories} ккал</span>
-    `;
 
-    list.appendChild(li);
+const info = document.createElement('span');
+info.textContent = `${item.food} — ${item.calories} ккал`;
+
+const deleteBtn = document.createElement('button');
+deleteBtn.textContent = '🗑️';
+deleteBtn.className = 'delete-btn';
+
+deleteBtn.addEventListener('click', function () {
+  foods = foods.filter(foodItem => foodItem.id !== item.id);
+  saveFoods();
+  renderFoods();
+});
+
+li.appendChild(info);
+li.appendChild(deleteBtn);
+
+list.appendChild(li);
   });
 
   total.textContent = `Всего: ${totalCalories} ккал`;
+  count.textContent = `Продуктов: ${foods.length}`;
 }
 
 function saveFoods() {
