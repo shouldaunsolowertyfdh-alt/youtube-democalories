@@ -4,7 +4,9 @@ const caloriesInput = document.getElementById('calories');
 const list = document.getElementById('list');
 const total = document.getElementById('total');
 
-let totalCalories = 0;
+let foods = JSON.parse(localStorage.getItem('foods')) || [];
+
+renderFoods();
 
 form.addEventListener('submit', function (event) {
   event.preventDefault();
@@ -17,28 +19,41 @@ form.addEventListener('submit', function (event) {
     return;
   }
 
-  const li = document.createElement('li');
-  li.innerHTML = `
-    <span>${food}</span>
-    <span>${calories} ккал ❌</span>
-  `;
+  const item = {
+    id: Date.now(),
+    food,
+    calories
+  };
 
-  li.addEventListener('click', function () {
-    totalCalories -= calories;
-    updateTotal();
-    li.remove();
-  });
-
-  list.appendChild(li);
-
-  totalCalories += calories;
-  updateTotal();
+  foods.push(item);
+  saveFoods();
+  renderFoods();
 
   foodInput.value = '';
   caloriesInput.value = '';
   foodInput.focus();
 });
 
-function updateTotal() {
+function renderFoods() {
+  list.innerHTML = '';
+
+  let totalCalories = 0;
+
+  foods.forEach(item => {
+    totalCalories += item.calories;
+
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <span>${item.food}</span>
+      <span>${item.calories} ккал</span>
+    `;
+
+    list.appendChild(li);
+  });
+
   total.textContent = `Всего: ${totalCalories} ккал`;
+}
+
+function saveFoods() {
+  localStorage.setItem('foods', JSON.stringify(foods));
 }
