@@ -105,3 +105,34 @@ button:hover {
   color: #cbd5e1;
   font-size: 15px;
 }
+
+.search-input {
+  width: 100%;
+  margin-top: 16px;
+  margin-bottom: 20px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#list li {
+  animation: fadeIn 0.3s ease;
+}
+
+.export-btn {
+  width: 100%;
+  margin-bottom: 16px;
+  background: #10b981;
+}
+
+.export-btn:hover {
+  background: #059669;
+}
