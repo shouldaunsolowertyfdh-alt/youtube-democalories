@@ -6,6 +6,10 @@ const total = document.getElementById('total');
 const count = document.getElementById('count');
 const searchInput = document.getElementById('search');
 const exportBtn = document.getElementById('exportBtn');
+const eaten = document.getElementById('eaten');
+const remaining = document.getElementById('remaining');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
 
 let foods = JSON.parse(localStorage.getItem('foods')) || [];
 
@@ -75,7 +79,23 @@ list.appendChild(li);
   });
 
   total.textContent = `Всего: ${totalCalories} ккал`;
-  count.textContent = `Продуктов: ${foods.length}`;
+count.textContent = `Продуктов: ${foods.length}`;
+
+const dailyGoal = 2200;
+
+eaten.textContent = `${totalCalories} ккал`;
+
+const remainingCalories = Math.max(dailyGoal - totalCalories, 0);
+remaining.textContent = `${remainingCalories} ккал`;
+
+const percent = Math.min((totalCalories / dailyGoal) * 100, 100);
+progressFill.style.width = `${percent}%`;
+progressText.textContent = `${Math.round(percent)}% от цели`;
+
+if (totalCalories > dailyGoal) {
+  progressFill.style.background = 'linear-gradient(90deg, #ef4444, #f97316)';
+} else {
+  progressFill.style.background = 'linear-gradient(90deg, #22c55e, #3b82f6)';
 }
 
 function saveFoods() {
