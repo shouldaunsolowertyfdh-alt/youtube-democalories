@@ -31,8 +31,32 @@
 
     <ul id="list"></ul>
 
-    <div class="count" id="count">Продуктов: 0</div>
-    <div class="total" id="total">Всего: 0 ккал</div>
+    <section class="stats">
+  <div class="stat-card">
+    <span>Цель</span>
+    <strong id="goal">2200 ккал</strong>
+  </div>
+
+  <div class="stat-card">
+    <span>Съедено</span>
+    <strong id="eaten">0 ккал</strong>
+  </div>
+
+  <div class="stat-card">
+    <span>Осталось</span>
+    <strong id="remaining">2200 ккал</strong>
+  </div>
+</section>
+
+<div class="progress-wrapper">
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-text" id="progressText">0% от цели</div>
+</div>
+
+<div class="count" id="count">Продуктов: 0</div>
+<div class="total" id="total">Всего: 0 ккал</div>
   </main>
 
   <script src="script.js"></script>
