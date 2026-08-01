@@ -97,6 +97,7 @@ if (totalCalories > dailyGoal) {
 } else {
   progressFill.style.background = 'linear-gradient(90deg, #22c55e, #3b82f6)';
 }
+}
 
 function saveFoods() {
   localStorage.setItem('foods', JSON.stringify(foods));
