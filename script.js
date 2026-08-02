@@ -10,6 +10,8 @@ const eaten = document.getElementById('eaten');
 const remaining = document.getElementById('remaining');
 const progressFill = document.getElementById('progressFill');
 const progressText = document.getElementById('progressText');
+const goalMessage = document.getElementById('goalMessage');
+const themeToggle = document.getElementById('themeToggle');
 
 let foods = JSON.parse(localStorage.getItem('foods')) || [];
 
@@ -92,10 +94,12 @@ const percent = Math.min((totalCalories / dailyGoal) * 100, 100);
 progressFill.style.width = `${percent}%`;
 progressText.textContent = `${Math.round(percent)}% от цели`;
 
-if (totalCalories > dailyGoal) {
-  progressFill.style.background = 'linear-gradient(90deg, #ef4444, #f97316)';
+if (totalCalories >= dailyGoal) {
+  progressFill.style.background = 'linear-gradient(90deg, #f59e0b, #fbbf24)';
+  goalMessage.classList.remove('hidden');
 } else {
   progressFill.style.background = 'linear-gradient(90deg, #22c55e, #3b82f6)';
+  goalMessage.classList.add('hidden');
 }
 }
 
@@ -124,4 +128,24 @@ exportBtn.addEventListener('click', function () {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+});
+
+// Переключение темы
+const savedTheme = localStorage.getItem('theme');
+
+if (savedTheme === 'light') {
+  document.body.classList.add('light-theme');
+  themeToggle.textContent = '☀️ Светлая тема';
+}
+
+themeToggle.addEventListener('click', function () {
+  document.body.classList.toggle('light-theme');
+
+  if (document.body.classList.contains('light-theme')) {
+    localStorage.setItem('theme', 'light');
+    themeToggle.textContent = '☀️ Светлая тема';
+  } else {
+    localStorage.setItem('theme', 'dark');
+    themeToggle.textContent = '🌙 Тёмная тема';
+  }
 });

@@ -198,3 +198,248 @@ button:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Кнопка переключения темы */
+.theme-btn {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 12px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+/* Светлая тема */
+body.light-theme {
+  background: linear-gradient(135deg, #f3f6fb, #dbeafe);
+  color: #111827;
+}
+
+body.light-theme .container {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme input,
+body.light-theme .search-input {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+/* Цвет текста внутри полей */
+body.light-theme input::placeholder,
+body.light-theme .search-input::placeholder {
+  color: #4b5563;
+}
+
+/* Список продуктов */
+body.light-theme li {
+  background: #f8fafc;
+  color: #111827;
+}
+
+/* Текст продукта */
+body.light-theme li span {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* Карточки статистики */
+body.light-theme .stats-card {
+  background: #f8fafc;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+}
+
+/* Заголовки внутри карточек */
+body.light-theme .stats-card h3,
+body.light-theme .stats-card p,
+body.light-theme .stats-card div {
+  color: #111827;
+}
+
+/* Блок прогресса */
+body.light-theme .progress-container {
+  background: #f8fafc;
+  color: #111827;
+}
+
+/* Итоговые надписи */
+body.light-theme .count,
+body.light-theme .total,
+body.light-theme #progressText,
+body.light-theme #count,
+body.light-theme #total {
+  color: #111827;
+  font-weight: 700;
+}
+
+/* ===== Финальные исправления светлой темы ===== */
+
+body.light-theme {
+  background: linear-gradient(135deg, #f3f6fb, #dbeafe);
+  color: #111827;
+}
+
+/* Карточка приложения */
+body.light-theme .container {
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+/* Поля ввода */
+body.light-theme input,
+body.light-theme .search-input {
+  background: #ffffff;
+  color: #111827 !important;
+  border: 1px solid #d1d5db;
+}
+
+body.light-theme input::placeholder,
+body.light-theme .search-input::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Кнопка темы */
+body.light-theme .theme-btn {
+  background: #ffffff;
+  color: #111827 !important;
+  border: 1px solid #d1d5db;
+  font-weight: 700;
+}
+
+/* Список продуктов */
+body.light-theme li {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+}
+
+/* Названия продуктов и калории */
+body.light-theme li span,
+body.light-theme li,
+body.light-theme #list,
+body.light-theme #list * {
+  color: #111827 !important;
+}
+
+/* Карточки статистики */
+body.light-theme .stats-card,
+body.light-theme .stats-card * {
+  background: #f8fafc;
+  color: #111827 !important;
+  border-color: #e5e7eb;
+}
+
+/* Блок прогресса и все надписи */
+body.light-theme .progress-container,
+body.light-theme .progress-container *,
+body.light-theme #progressText,
+body.light-theme #count,
+body.light-theme #total,
+body.light-theme .count,
+body.light-theme .total {
+  color: #111827 !important;
+}
+
+/* Полоска прогресса остаётся цветной */
+body.light-theme .progress-bar {
+  background: #e5e7eb;
+}
+
+/* === Исправление текста в карточках статистики === */
+
+body.light-theme .stats,
+body.light-theme .stats * {
+  color: #111827 !important;
+}
+
+body.light-theme .stats-card,
+body.light-theme .stats-card * {
+  color: #111827 !important;
+}
+
+body.light-theme .stats-card h3,
+body.light-theme .stats-card p,
+body.light-theme .stats-card span,
+body.light-theme .stats-card strong {
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+body.light-theme .stats-card {
+  background: #f8fafc !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+/* Чтобы цифры были жирнее */
+body.light-theme .stats-card p,
+body.light-theme .stats-card strong {
+  font-weight: 700;
+}
+
+/* ===== Белые карточки продуктов в светлой теме ===== */
+
+body.light-theme li {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+body.light-theme li span {
+  color: #111827 !important;
+  font-weight: 600;
+}
+
+/* Карточки статистики тоже белые */
+body.light-theme .stats-card {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Блок прогресса белый */
+body.light-theme .progress-container {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Сообщение о выполнении цели */
+.goal-message {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #111827;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+  animation: popIn 0.35s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
