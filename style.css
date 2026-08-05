@@ -137,18 +137,69 @@ button:hover {
   background: #059669;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+/* ===== Блок статистики ===== */
+/* ===== Новый блок цели и статистики ===== */
+
+.goal-section {
   margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goal-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.goal-header span {
+  font-size: 14px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.goal-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 16px;
+}
+
+.goal-card button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stats-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 .stat-card {
   background: rgba(255,255,255,0.08);
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 16px;
-  padding: 12px;
+  padding: 14px;
   text-align: center;
   backdrop-filter: blur(8px);
 }
@@ -162,11 +213,14 @@ button:hover {
 
 .stat-card strong {
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 700;
 }
 
-.progress-wrapper {
-  margin-top: 18px;
+@media (max-width: 520px) {
+  .stats-two {
+    grid-template-columns: 1fr;
+  }
 }
 
 .progress-bar {
@@ -441,5 +495,295 @@ body.light-theme .progress-container {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+/* Управление целью */
+.goal-control {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.goal-control input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 16px;
+}
+
+.goal-control button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.goal-control button:hover {
+  opacity: 0.95;
+}
+
+/* В светлой теме */
+body.light-theme .goal-control input {
+  background: #ffffff;
+  color: #111827;
+}
+
+body.light-theme .goal-control button {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* ===== Категории питания ===== */
+
+#mealType {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.08);
+  color: inherit;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+body.light-theme #mealType {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #111827;
+}
+
+.meal-section {
+  margin-top: 22px;
+}
+
+.meal-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* ===== БЖУ ===== */
+.macro-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.macro-card {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+
+.macro-card span {
+  display: block;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.macro-card strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 20px;
+}
+
+body.light-theme .macro-card {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #111827;
+}
+
+/* ===== Светлая тема для нового блока ===== */
+
+body.light-theme .goal-card,
+body.light-theme .stat-card {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+}
+
+body.light-theme .goal-header span,
+body.light-theme .stat-card span,
+body.light-theme .stat-card strong {
+  color: #111827 !important;
+}
+
+body.light-theme .goal-card input {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+.calculator-card {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.calculator-card h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.calc-group {
+  margin-bottom: 16px;
+}
+
+.calc-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.gender-row,
+.goal-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.goal-options {
+  grid-template-columns: 1fr;
+}
+
+.radio-card {
+  position: relative;
+  display: block;
+}
+
+.radio-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-card span {
+  display: block;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.radio-card input:checked + span {
+  background: rgba(37,99,235,0.25);
+  border-color: #2563eb;
+}
+
+.calc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.secondary-btn {
+  background: #374151;
+}
+
+.secondary-btn:hover {
+  background: #4b5563;
+}
+
+.calc-result {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.result-main {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.result-main span {
+  display: block;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+
+.result-main strong {
+  font-size: 28px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.result-item {
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+}
+
+.result-item span {
+  display: block;
+  font-size: 12px;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+
+.hidden {
+  display: none;
+}
+
+body.light-theme .calculator-card,
+body.light-theme .calc-result,
+body.light-theme .result-item,
+body.light-theme .radio-card span {
+  background: #ffffff;
+  border-color: #d1d5db;
+  color: #111827;
+}
+
+body.light-theme .result-main span,
+body.light-theme .result-item span {
+  color: #374151;
+}
+
+body.light-theme .radio-card input:checked + span {
+  background: #dbeafe;
+  border-color: #2563eb;
+}
+
+@media (max-width: 560px) {
+  .calc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gender-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .calc-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
   }
 }

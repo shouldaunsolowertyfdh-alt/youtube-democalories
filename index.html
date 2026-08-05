@@ -1,77 +1,240 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Подсчёт калорий</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#111827">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111827" />
 </head>
 <body>
 
   <main class="container">
+
     <h1>Подсчёт калорий</h1>
+
     <button id="themeToggle" class="theme-btn">🌙 Тёмная тема</button>
 
     <form id="foodForm" class="input-group" autocomplete="off">
+
       <input
-  type="text"
-  id="search"
-  placeholder="Поиск продукта..."
-  class="search-input"
->
-<button id="exportBtn" class="export-btn">Скачать список</button>
+        type="text"
+        id="search"
+        placeholder="Поиск продукта..."
+        class="search-input"
+      />
 
-      <input type="text" id="food" placeholder="Название продукта" required>
+      <button type="button" id="exportBtn" class="export-btn">
+        Скачать список
+      </button>
 
-      <input type="number" id="calories" placeholder="Калории" min="0" required>
+      <input
+        type="text"
+        id="food"
+        placeholder="Название продукта"
+        required
+      />
+
+      <input
+        type="number"
+        id="calories"
+        placeholder="Калории"
+        min="0"
+      />
+
+      <select id="mealType">
+        <option value="Завтрак">🍳 Завтрак</option>
+        <option value="Обед">🍲 Обед</option>
+        <option value="Ужин">🥗 Ужин</option>
+        <option value="Перекус">🍎 Перекус</option>
+      </select>
 
       <button type="submit" id="addBtn">Добавить</button>
+
     </form>
 
-    <ul id="list"></ul>
+    <div id="list"></div>
 
-    <section class="stats">
-  <div class="stat-card">
-    <span>Цель</span>
-    <strong id="goal">2200 ккал</strong>
+   <section class="goal-section">
+
+  <div class="goal-card">
+    <div class="goal-header">
+      <span>Цель</span>
+      <button type="button" id="saveGoalBtn">Сохранить</button>
+    </div>
+
+    <input
+      type="number"
+      id="goalInput"
+      min="500"
+      max="10000"
+      step="50"
+      value="2200"
+    >
   </div>
 
-  <div class="stat-card">
-    <span>Съедено</span>
-    <strong id="eaten">0 ккал</strong>
+  <div class="stats-two">
+    <div class="stat-card">
+      <span>Съедено</span>
+      <strong id="eaten">0 ккал</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Осталось</span>
+      <strong id="remaining">2200 ккал</strong>
+    </div>
   </div>
 
-  <div class="stat-card">
-    <span>Осталось</span>
-    <strong id="remaining">2200 ккал</strong>
-  </div>
 </section>
 
-<div class="progress-wrapper">
-  <div class="progress-bar">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-  <div id="goalMessage" class="goal-message hidden">
-  🎉 Поздравляем! Цель на сегодня выполнена!
-</div>
-  <div class="progress-text" id="progressText">0% от цели</div>
-</div>
+    <div class="progress-wrapper">
 
-<div class="count" id="count">Продуктов: 0</div>
-<div class="total" id="total">Всего: 0 ккал</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="goalMessage" class="goal-message hidden">
+        🎉 Поздравляем! Цель на сегодня выполнена!
+      </div>
+
+      <div class="progress-text" id="progressText">
+        0% от цели
+      </div>
+
+    </div>
+
+    <div class="count" id="count">Продуктов: 0</div>
+
+    <div class="total" id="total">Всего: 0 ккал</div>
+
+    <section class="macro-stats">
+
+      <div class="macro-card">
+        <span>Белки</span>
+        <strong id="proteinTotal">0 г</strong>
+      </div>
+
+      <div class="macro-card">
+        <span>Жиры</span>
+        <strong id="fatTotal">0 г</strong>
+      </div>
+
+      <div class="macro-card">
+        <span>Углеводы</span>
+        <strong id="carbTotal">0 г</strong>
+      </div>
+
+    </section>
+
+<section class="calculator-card">
+      <h2>Рассчитайте свою норму калорий и БЖУ</h2>
+
+      <div class="calc-group">
+        <label>Ваш пол</label>
+        <div class="gender-row">
+          <label class="radio-card">
+            <input type="radio" name="gender" value="female" checked>
+            <span>Женский</span>
+          </label>
+
+          <label class="radio-card">
+            <input type="radio" name="gender" value="male">
+            <span>Мужской</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-group">
+          <label>Возраст</label>
+          <input type="number" id="calcAge" min="10" max="100" value="15">
+        </div>
+
+        <div class="calc-group">
+          <label>Рост, см</label>
+          <input type="number" id="calcHeight" min="100" max="250" value="170">
+        </div>
+
+        <div class="calc-group">
+          <label>Вес, кг</label>
+          <input type="number" id="calcWeight" min="30" max="300" value="60">
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <label>Образ жизни</label>
+        <select id="activity">
+          <option value="1.2">Минимальная активность</option>
+          <option value="1.375">Лёгкая активность</option>
+          <option value="1.55" selected>Средняя активность</option>
+          <option value="1.725">Высокая активность</option>
+          <option value="1.9">Очень высокая активность</option>
+        </select>
+      </div>
+
+      <div class="calc-group">
+        <label>Ваша цель</label>
+
+        <label class="radio-card goal-card">
+          <input type="radio" name="goalType" value="lose">
+          <span>Сбросить вес</span>
+        </label>
+
+        <label class="radio-card goal-card">
+          <input type="radio" name="goalType" value="maintain" checked>
+          <span>Сохранить текущий вес</span>
+        </label>
+
+        <label class="radio-card goal-card">
+          <input type="radio" name="goalType" value="gain">
+          <span>Набрать массу</span>
+        </label>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" id="calculateBtn">Рассчитать норму</button>
+        <button type="button" id="resetCalcBtn" class="secondary-btn">Сбросить данные</button>
+      </div>
+
+      <div id="calcResult" class="calc-result hidden">
+        <div class="result-main">
+          <span>Ваша норма калорий</span>
+          <strong id="resultCalories">0 ккал</strong>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-item">
+            <span>Белки</span>
+            <strong id="resultProtein">0 г</strong>
+          </div>
+
+          <div class="result-item">
+            <span>Жиры</span>
+            <strong id="resultFat">0 г</strong>
+          </div>
+
+          <div class="result-item">
+            <span>Углеводы</span>
+            <strong id="resultCarbs">0 г</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+  </script>
 
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js');
-  });
-}
-</script>
+  <script src="products.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
